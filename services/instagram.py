@@ -25,7 +25,7 @@ def getInfoPost(url: str):
         media_type = path_parts[0].lower()
         shortcode = path_parts[1]
 
-        if media_type not in ("p", "reels", "tv"):
+        if media_type not in ("p", "reels","reel", "tv"):
             raise ValueError("Unsupported Instagram media type")
 
         # Initialize Instaloader
