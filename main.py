@@ -71,6 +71,11 @@ async def handle_message(update, context):
                 "مشکلی در دریافت یا ارسال ویدئو رخ داد."
             )
 
+        finally:
+            if file_path and os.path.exists(file_path):
+                os.remove(file_path)
+                print(f"Deleted temporary file: {file_path}")
+
 
 def main():
     app = Application.builder().token(TOKEN).build()
