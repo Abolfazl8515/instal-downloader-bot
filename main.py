@@ -49,6 +49,14 @@ async def handle_message(update, context):
                 result["media_url"],
                 result["shortcode"]
             )
+            file_size = os.path.getsize(file_path)
+            size_mb = file_size / (1024 * 1024)
+
+            if size_mb > 49:
+                await update.message.reply_text(
+                    f"حجم ویدئو {size_mb:.2f} مگابایت است و برای ارسال مستقیم بیش از حد بزرگ است."
+                )
+                return
 
             # Send video to Telegram
             with open(file_path, "rb") as video:
